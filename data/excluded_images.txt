@@ -1,0 +1,15 @@
+# Images to exclude from training
+# Format: one image name per line (without extension)
+# Reason: Different magnification/scale
+# 
+# Instructions: Add/remove image names below as needed
+# The system will automatically exclude these from train/test splits
+
+# Add your excluded images below (one per line):
+WLC8_ES0022
+WLC8_ES0023
+WLC8_ES0025
+WLC8_ES0026
+WT13_ES0045
+WT13_ES0049
+WT13_ES0056

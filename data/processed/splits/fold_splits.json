@@ -1,0 +1,107 @@
+{
+  "n_folds": 5,
+  "random_state": 42,
+  "created": "2025-12-19T09:33:52.406787",
+  "class_mapping": {
+    "Broken ooid": 0,
+    "Intraclast": 1,
+    "Ooid": 2,
+    "Peloid": 3
+  },
+  "cv_splits": [
+    {
+      "fold": 1,
+      "train": [
+        "GN10-ES0086.jpg",
+        "WL5_IM10041.jpg",
+        "WT10-ES0004.jpg",
+        "WT12-ES0021.jpg",
+        "WT13-ES0023.jpg",
+        "WT13-ES0026.jpg"
+      ],
+      "val": [
+        "MB12_ES0081.jpg",
+        "WT15-ES0042.jpg"
+      ]
+    },
+    {
+      "fold": 2,
+      "train": [
+        "GN10-ES0086.jpg",
+        "MB12_ES0081.jpg",
+        "WT12-ES0021.jpg",
+        "WT13-ES0023.jpg",
+        "WT13-ES0026.jpg",
+        "WT15-ES0042.jpg"
+      ],
+      "val": [
+        "WL5_IM10041.jpg",
+        "WT10-ES0004.jpg"
+      ]
+    },
+    {
+      "fold": 3,
+      "train": [
+        "MB12_ES0081.jpg",
+        "WL5_IM10041.jpg",
+        "WT10-ES0004.jpg",
+        "WT12-ES0021.jpg",
+        "WT13-ES0023.jpg",
+        "WT15-ES0042.jpg"
+      ],
+      "val": [
+        "GN10-ES0086.jpg",
+        "WT13-ES0026.jpg"
+      ]
+    },
+    {
+      "fold": 4,
+      "train": [
+        "GN10-ES0086.jpg",
+        "MB12_ES0081.jpg",
+        "WL5_IM10041.jpg",
+        "WT10-ES0004.jpg",
+        "WT13-ES0023.jpg",
+        "WT13-ES0026.jpg",
+        "WT15-ES0042.jpg"
+      ],
+      "val": [
+        "WT12-ES0021.jpg"
+      ]
+    },
+    {
+      "fold": 5,
+      "train": [
+        "GN10-ES0086.jpg",
+        "MB12_ES0081.jpg",
+        "WL5_IM10041.jpg",
+        "WT10-ES0004.jpg",
+        "WT12-ES0021.jpg",
+        "WT13-ES0026.jpg",
+        "WT15-ES0042.jpg"
+      ],
+      "val": [
+        "WT13-ES0023.jpg"
+      ]
+    }
+  ],
+  "test_set": [
+    "WT10_ES0039.JPG",
+    "WT10-ES0044.JPG",
+    "HB4_ES0068.jpg"
+  ],
+  "excluded_classes": [
+    "Bivalve",
+    "Quartz grain",
+    "Ostracod"
+  ],
+  "note": "Test set must NEVER be used for training or validation!",
+  "split_strategy": {
+    "method": "stratified_group_kfold",
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "stratification": "instance_balanced",
+    "random_state": 42,
+    "group_aware": true
+  }
+}

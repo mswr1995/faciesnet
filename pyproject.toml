@@ -1,0 +1,105 @@
+[project]
+name = "faciesnet"
+version = "1.0.0"
+description = "Production-ready geological facies classification system using SAM + Random Forest"
+authors = [
+    {name = "Musawer Muradi", email = "musavir.muradi@gmail.com"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["geology", "computer-vision", "segmentation", "classification", "carbonate", "facies"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # Core scientific computing
+    "numpy>=1.21.0",
+    "pandas>=1.5.0",
+    "scipy>=1.9.0",
+    
+    # Machine learning
+    "scikit-learn>=1.1.0",
+    "scikit-image>=0.19.0",
+    
+    # Computer vision
+    "opencv-python>=4.7.0",
+    "Pillow>=9.0.0",
+    
+    # Deep learning (SAM dependencies)
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    
+    # SAM model
+    "segment-anything @ git+https://github.com/facebookresearch/segment-anything.git",
+    
+    # Data handling
+    "pycocotools>=2.0.6",
+    
+    # Gradient boosting
+    "xgboost>=1.7.0",
+    
+    # Class imbalance handling
+    "imbalanced-learn>=0.10.0",
+    
+    # Visualization
+    "matplotlib>=3.6.0",
+    "seaborn>=0.12.0",
+    
+    # Utilities
+    "tqdm>=4.64.0",
+    "pathlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+]
+notebooks = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.25.0",
+    "jupyterlab>=4.0.0",
+]
+gpu = [
+    "torch[cuda]>=2.0.0",
+    "torchvision[cuda]>=0.15.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[project.scripts]
+faciesnet = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/FaciesNet"
+Repository = "https://github.com/your-org/FaciesNet.git"
+Documentation = "https://faciesnet.readthedocs.io"
+Issues = "https://github.com/your-org/FaciesNet/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
